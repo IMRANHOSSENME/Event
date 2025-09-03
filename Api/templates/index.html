@@ -1,0 +1,267 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <link rel="stylesheet" href="{% static 'css/output.css' %}" />
+        <script src="{% static 'js/script.js' %}"></script>
+        <title>Home</title>
+    </head>
+    <body class="pl-20 pr-20">
+        <header class="flex items-center justify-between p-4 bg-white text-black">
+            <div id="logo">
+                <h1 class="text-3xl font-bold">DARK EVENT</h1>
+            </div>
+            <div id="search">
+                <input
+                    type="text"
+                    placeholder="Search..."
+                    class="p-2 rounded border border-gray-300" />
+                <button class="bg-blue-500 text-white p-2 rounded ml-2">Search</button>
+            </div>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="dashboard">Dashboard</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section
+                id="hero-section"
+                class="h-screen bg-cover bg-center bg-[url('/static/images/hero.jpeg')] rounded"
+            >
+                <h2 class="text-2xl font-bold mb-4 text-center text-white pt-60">
+                    Welcome to DARK EVENT
+                </h2>
+                <p class="mb-4 text-center text-white">
+                    Your one-stop solution for all event management needs.
+                </p>
+                <div class="text-center">
+                    <button class="bg-blue-500 text-white p-2 rounded">Get Started</button>
+                </div>
+            </section>
+
+            <section id="Featured-Event">
+                {% if fast_event %}
+                <div class="grid grid-cols-3 gap-4 text-white p-2 rounded bg-red-500">
+                    <div class="flex items-center">
+                        <div
+                            class="bg-white p-2 rounded-full w-12 h-12 flex items-center justify-center mb-2 text-blue-500"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.5"
+                                stroke="currentColor"
+                                class="size-6"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5m-6.75-6h2.25m-9 2.25h4.5m.002-2.25h.005v.006H12v-.006Zm-.001 4.5h.006v.006h-.006v-.005Zm-2.25.001h.005v.006H9.75v-.006Zm-2.25 0h.005v.005h-.006v-.005Zm6.75-2.247h.005v.005h-.005v-.005Zm0 2.247h.006v.006h-.006v-.006Zm2.25-2.248h.006V15H16.5v-.005Z"
+                                />
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-2xl font-bold">Featured Event</h2>
+                            <p>{{ fast_event.name }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4" id="event-time">
+                        <div>
+                            <h2 class="text-2xl font-bold" id="countdown-days">{{ days }}</h2>
+                            <p>Days</p>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold" id="countdown-hours">{{ hours }}</h2>
+                            <p>Hours</p>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold" id="countdown-minutes">{{ minutes }}</h2>
+                            <p>Minutes</p>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold" id="countdown-seconds">{{ seconds }}</h2>
+                            <p>Seconds</p>
+                        </div>
+                    </div>
+
+                    <div id="ticket-info">
+                        <a
+                            href="{% url 'event_detail' fast_event.id %}"
+                            class="bg-gray-500 text-white p-2 w-50 rounded mt-2 inline-block text-center"
+                        >
+                            Tickets & Details
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-center text-gray-500">No upcoming featured events.</p>
+                {% endif %}
+            </section>
+
+            <section id="event-list">
+                <div class="grid grid-cols-3 gap-4 mt-4">
+                    {% for event in events %}
+                    <div class="bg-white shadow-sm p-4 rounded relative">
+                        <div class="">
+                            <img
+                                class="w-full h-full md:h-48 lg:h-60 object-cover rounded-t-lg"
+                                src="{{ event.img.url }}"
+                                alt="{{ event.name }}"
+                            />
+                        </div>
+
+                        <div class="absolute top-4 left-4 bg-gray-100 m-2 p-1 rounded">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.5"
+                                stroke="currentColor"
+                                class="size-6"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+                                />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 bg-blue-500 text-white p-2 rounded-br m-2"
+                        >
+                            <h2 class="text-lg font-bold">{{ event.date|date:"d" }}</h2>
+                            <p class="text-sm">{{ event.date|date:"M" }}</p>
+                        </div>
+
+                        <h3 class="text-xl font-bold mb-2">{{ event.name }}</h3>
+                        <p class="mb-2">
+                            Description: {{ event.description | truncatewords:10 }}.
+                        </p>
+                        <p>Category: {{ event.category.name }}</p>
+                        <p class="mb-2">Date: {{ event.date|date:"Y-m-d" }}</p>
+                        <p class="mb-2">Location: {{ event.location }}</p>
+                        <button
+                            class="bg-blue-500 text-white p-2 rounded mt-2"
+                            data-id="{{ event.id }}"
+                            data-name="{{ event.name }}"
+                            data-description="{{ event.description }}"
+                            data-category="{{ event.category.name }}"
+                            data-date="{{ event.date|date:'Y-m-d' }}"
+                            data-img="{{ event.img.url }}"
+                            data-location="{{ event.location }}"
+                            onclick="showEventDetailsFromButton(this)"
+                        >
+                            Show Details
+                        </button>
+
+                        <button
+                            class="bg-blue-500 text-white p-2 rounded mt-2 absolute right-2"
+                        >
+                           <a href="participant"> Register Now</a>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section id="participant-details">
+                <div class="bg-gray-100 p-4 rounded mt-4">
+                    <div class="w-full">
+                        <div class="p-4 rounded text-center">
+                            <img
+                                class="w-20 h-20 rounded-full mx-auto mb-2"
+                                src="img/user01.png"
+                                alt="Participant 1"
+                            />
+                            <h3 class="text-lg font-bold">Alice Johnson</h3>
+                            <p>
+                                Vivamus eget nibh. Etiam cursus leo vel metus. Nulla facilisi.
+                                Aenean nec eros. Vestibulum ante ipsum primis in faucibus orci
+                                luctus et ultrices.
+                            </p>
+                            <h3 class="text-lg font-bold">Event 1</h3>
+                            <p class="text-sm">Registered on: 2024-12-01</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="Join-event">
+                <div class="bg-black p-4 rounded mt-4 border-red-500 border-b-4">
+                    <h2 class="text-2xl font-bold mb-4 text-center text-white">
+                        Join Event
+                    </h2>
+                    <p class="text-center text-white">
+                        Join us for an exciting event filled with learning and networking
+                        opportunities.
+                    </p>
+                    <div class="text-center mt-4">
+                        <button class="bg-blue-500 text-white p-2 rounded">Join Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <div class="bg-gray-200 p-4 rounded">
+                    <p class="text-center">
+                        © 2024 Dark Event Management. All rights reserved.
+                    </p>
+                </div>
+            </footer>
+        </main>
+
+        {% comment %} Modal {% endcomment %}
+
+        <!-- Event Details Modal -->
+        <div
+            id="event-details"
+            class="hidden fixed inset-0 transition-opacity duration-300 ease-out opacity-0 flex items-center justify-center"
+        >
+            <!-- Modal Content -->
+            <div
+                class="relative z-10 bg-white p-6 rounded-2xl shadow-xl w-11/12 md:w-1/2 transform scale-90 transition-all duration-300 ease-out"
+            >
+                <!-- Close Button -->
+                <button
+                    onclick="closeEventDetails()"
+                    class="absolute top-3 right-3 text-gray-600 hover:text-black text-xl"
+                >
+                    ✖
+                </button>
+
+                <!-- Image -->
+                <img
+                    id="event-img"
+                    class="w-full h-60 object-cover rounded-lg mb-4"
+                    src=""
+                    alt=""
+                />
+
+                <!-- Event Info -->
+                <h3 id="event-name" class="text-2xl font-bold mb-2"></h3>
+                <p id="event-description" class="mb-2 text-gray-700"></p>
+                <p id="event-category" class="text-sm font-medium text-blue-600 mb-2"></p>
+                <p id="event-date-full" class="text-gray-600"></p>
+                <p id="event-location" class="text-gray-600 mb-4"></p>
+            </div>
+        </div>
+        <script>
+        <script>
+            {% if fast_event %}
+                startCountdown("{{ fast_event.date|date:'Y-m-d\\TH:i:s' }}");
+            {% endif %}
+        </script>
+        </script>
+    </body>
+</html>
+

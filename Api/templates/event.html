@@ -1,0 +1,123 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+<form action="" method="POST" enctype="multipart/form-data" class="max-w-md mx-auto p-6 bg-white rounded shadow-md">
+       {% csrf_token %}
+    <h1 class="text-3xl font-bold flex justify-center">Event</h1>
+        <div class="mb-4">
+            <label for="event-name" class="block text-sm font-medium text-gray-700">Name</label>
+            <input type="text" id="event-name" name="name" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required value="{{ event.name|default:'' }}">
+        </div>
+        <div class="mb-4">
+            <label for="event-description" class="block text-sm font-medium text-gray-700">Description</label>
+            <input type="text" id="event-description" name="description" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required value="{{ event.description|default:'' }}">
+        </div>
+        <div class="mb-4">
+            <label for="event-datetime" class="block text-sm font-medium text-gray-700">Date & Time</label>
+            <input type="datetime-local" id="event-datetime" name="datetime" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required value="{% if event.date %}{{ event.date|date:'Y-m-d\TH:i' }}{% endif %}">
+        </div>
+
+        <div class="mb-4">
+            <label for="event-location" class="block text-sm font-medium text-gray-700">Location</label>
+            <input type="text" id="event-location" name="location" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required value="{{ event.location|default:'' }}">
+        </div>
+        <div class="mb-4">
+            <label for="event-image" class="block text-sm font-medium text-gray-700">Image</label>
+            <input type="file" id="event-image" name="image" class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+            {% if event.img %}
+                <img src="{{ event.img.url }}" alt="Current Image" class="mt-2 w-32 h-20 object-cover rounded" />
+            {% endif %}
+        </div>
+        <div class="mb-4">
+            <label for="event-participants" class="block text-sm font-medium text-gray-700">Participants</label>
+            <div class="flex">
+            <select id="event-participants" name="participants" class="mt-1 block w-full border border-gray-300 rounded-md p-2" multiple>
+                {% for participant in participants %}
+                    <option value="{{ participant.id }}" {% if selected_participants and participant.id in selected_participants %}selected{% endif %}>{{ participant.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="button" id="add-participant" class="bg-green-500 text-white rounded-md p-2 ml-2">Add</button>
+            </div>
+            <ul id="selected-participants" class="mt-2 list-disc list-inside text-gray-700">
+            <!-- Selected events will be added here -->
+            </ul>
+        </div>
+        <script>
+            document.getElementById('add-participant').addEventListener('click', function () {
+            const eventSelect = document.getElementById('event-participants');
+            const selectedEventsList = document.getElementById('selected-participants');
+            const selectedValue = eventSelect.value;
+            const selectedText = eventSelect.options[eventSelect.selectedIndex].text;
+
+            if (selectedValue && !Array.from(selectedEventsList.children).some(li => li.dataset.value === selectedValue)) {
+                const li = document.createElement('li');
+                li.dataset.value = selectedValue;
+                li.textContent = selectedText;
+
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Delete';
+                deleteButton.className = 'ml-2 text-red-500';
+                deleteButton.addEventListener('click', function () {
+                selectedEventsList.removeChild(li);
+                });
+
+                li.appendChild(deleteButton);
+                selectedEventsList.appendChild(li);
+            }
+            });
+        </script>
+
+        <div class="mb-4">
+            <label for="event-category" class="block text-sm font-medium text-gray-700">Category</label>
+            <div class="flex">
+            <select id="event-category" name="category" class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if event.category and event.category.id == category.id %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+            </select>
+            <button type="button" id="add-category" class="bg-green-500 text-white rounded-md p-2 ml-2">Add</button>
+            </div>
+            <ul id="selected-categories" class="mt-2 list-disc list-inside text-gray-700">
+            <!-- Selected events will be added here -->
+            </ul>
+        </div>
+
+             <script>
+            document.getElementById('add-category').addEventListener('click', function () {
+            const eventSelect = document.getElementById('event-category');
+            const selectedEventsList = document.getElementById('selected-categories');
+            const selectedValue = eventSelect.value;
+            const selectedText = eventSelect.options[eventSelect.selectedIndex].text;
+
+            if (selectedValue && !Array.from(selectedEventsList.children).some(li => li.dataset.value === selectedValue)) {
+                const li = document.createElement('li');
+                li.dataset.value = selectedValue;
+                li.textContent = selectedText;
+
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Delete';
+                deleteButton.className = 'ml-2 text-red-500';
+                deleteButton.addEventListener('click', function () {
+                selectedEventsList.removeChild(li);
+                });
+
+                li.appendChild(deleteButton);
+                selectedEventsList.appendChild(li);
+            }
+            });
+        </script>
+
+                     {% if messages %}
+        <div class="max-w-md mx-auto mt-4">
+            {% for message in messages %}
+                <div class="p-4 mb-4  text-red-500 rounded {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+        <div class="flex justify-center">
+            <button type="submit" class="bg-blue-500 text-white rounded-md p-2">{% if event %}Update Event{% else %}Create Event{% endif %}</button>
+        </div>
+    </form>
+{% endblock content %}

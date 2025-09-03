@@ -1,0 +1,33 @@
+{% extends "header.html" %}
+{% block content %}
+    <form action="" method="POST" class="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow-md">
+        {% csrf_token %}
+        <h1 class="text-3xl font-bold flex justify-center">Category</h1>
+        <div class="mb-4">
+            <label for="category-name" class="block text-sm font-medium text-gray-700">Name</label>
+            <input type="text" id="category-name" name="name" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required value="{{ category.name|default:'' }}">
+        </div>
+        <div class="mb-4">
+            <label for="category-description" class="block text-sm font-medium text-gray-700">Description</label>
+            <input type="text" id="category-description" name="description" class="mt-1 block w-full border border-gray-300 rounded-md p-2" required value="{{ category.description|default:'' }}">
+        </div>
+
+                 {% if messages %}
+        <div class="max-w-md mx-auto mt-4">
+            {% for message in messages %}
+                <div class="p-4 mb-4  text-red-500 rounded {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+        <div class="flex justify-center">
+            <button type="submit" class="bg-blue-500 text-white rounded-md p-2">Create Category</button>
+        </div>
+    </form>
+
+    <div class="flex justify-center">
+        <a href="{% url 'dashboard' %}" class="bg-gray-500 text-white rounded-md p-2">Back to Dashboard</a>
+    </div>
+{% endblock content %}

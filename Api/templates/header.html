@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="{% static 'css/output.css' %}" />
+    <title>Dashboard</title>
+</head>
+<body>
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between p-4 bg-white shadow sticky top-0 z-50">
+        <div class="flex items-center justify-between w-full md:w-auto">
+            <h1 class="text-2xl md:text-3xl font-bold text-blue-700">Dark Event</h1>
+            <button id="nav-toggle" class="md:hidden text-2xl focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 6.75h15m-15 5.25h15m-15 5.25h15" />
+                </svg>
+            </button>
+        </div>
+        <nav id="nav-menu" class="hidden md:flex flex-col md:flex-row md:items-center w-full md:w-auto mt-2 md:mt-0">
+            <a href="{% url 'home' %}" class="block px-4 py-2 text-gray-700 hover:text-blue-600">Home</a>
+            <a href="{% url 'dashboard' %}" class="block px-4 py-2 text-gray-700 hover:text-blue-600">Dashboard</a>
+            <a href="{% url 'event' %}" class="block px-4 py-2 text-gray-700 hover:text-blue-600">Add Event</a>
+            <a href="{% url 'participant' %}" class="block px-4 py-2 text-gray-700 hover:text-blue-600">Add Participant</a>
+            <a href="{% url 'category' %}" class="block px-4 py-2 text-gray-700 hover:text-blue-600">Add Category</a>
+        </nav>
+        <div class="flex items-center mt-2 md:mt-0">
+            <form method="get" action="{% url 'search_events' %}" class="flex items-center">
+                <label for="search" class="sr-only">Search</label>
+                <input type="text" id="search" name="q" value="{{ query|default:'' }}" placeholder="Search..." class="border border-gray-300 rounded-md p-2" />
+                <button type="submit" class="bg-blue-500 text-white rounded-md p-2 ml-2">
+                    Search
+                </button>
+            </form>
+            <div class="w-10 h-10 bg-blue-500 border border-blue-500 rounded-full ml-4 overflow-hidden">
+                <img src="{% static 'images/user01.png' %}" alt="User 1" class="w-full h-full object-cover rounded-full" />
+            </div>
+        </div>
+    </header>
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        if(navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+    {% block content %}
+    {% endblock content %}
+</body>
+</html>
